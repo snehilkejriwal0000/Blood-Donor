@@ -1,0 +1,350 @@
+/* ============================================
+   DONOR CARD COMPONENT STYLES
+   ============================================ */
+
+.donor-card {
+  background: white;
+  border: 2px solid #e9ecef;
+  border-radius: 15px;
+  padding: 25px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.donor-card:hover {
+  border-color: #667eea;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
+  transform: translateY(-5px);
+}
+
+/* ============================================
+   DONOR HEADER
+   ============================================ */
+
+.donor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.donor-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #212529;
+  margin: 0;
+  flex: 1;
+  word-break: break-word;
+}
+
+/* ============================================
+   BLOOD GROUP BADGE
+   ============================================ */
+
+.blood-group-badge {
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  color: white;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Positive blood groups - Pink/Red gradient */
+.blood-group-badge.Aplus,
+.blood-group-badge.Bplus,
+.blood-group-badge.Oplus,
+.blood-group-badge.ABplus {
+  background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+  box-shadow: 0 4px 12px rgba(245, 87, 108, 0.3);
+}
+
+/* Negative blood groups - Purple gradient */
+.blood-group-badge.Aminus,
+.blood-group-badge.Bminus,
+.blood-group-badge.Ominus,
+.blood-group-badge.ABminus {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* ============================================
+   DONOR INFO SECTION
+   ============================================ */
+
+.donor-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #495057;
+  min-height: 24px;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #212529;
+  min-width: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.info-value {
+  color: #666;
+  word-break: break-word;
+  flex: 1;
+}
+
+.info-value.email {
+  font-size: 0.9rem;
+  color: #667eea;
+  font-weight: 500;
+}
+
+.info-value.email:hover {
+  text-decoration: underline;
+}
+
+/* ============================================
+   AVAILABILITY SECTION
+   ============================================ */
+
+.donor-availability {
+  margin-bottom: 20px;
+  padding: 10px 0;
+}
+
+.availability-badge {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.availability-badge.available {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.availability-badge.unavailable {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* ============================================
+   REQUEST BUTTON
+   ============================================ */
+
+.request-button {
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Default available state */
+.request-button.available:not(:disabled) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.request-button.available:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.request-button.available:not(:disabled):active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+}
+
+/* Requested/Disabled state */
+.request-button.requested,
+.request-button:disabled {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+  cursor: not-allowed;
+  opacity: 0.9;
+  box-shadow: 0 4px 15px rgba(17, 153, 142, 0.2);
+}
+
+.request-button:disabled:hover {
+  transform: none;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+  .donor-card {
+    padding: 20px;
+  }
+
+  .donor-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .donor-name {
+    font-size: 1.2rem;
+  }
+
+  .blood-group-badge {
+    align-self: flex-start;
+  }
+
+  .info-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .donor-card {
+    padding: 15px;
+  }
+
+  .donor-header {
+    gap: 8px;
+  }
+
+  .donor-name {
+    font-size: 1.1rem;
+  }
+
+  .blood-group-badge {
+    font-size: 0.95rem;
+    padding: 6px 12px;
+  }
+
+  .info-label {
+    min-width: 70px;
+  }
+
+  .request-button {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ============================================
+   ANIMATION EFFECTS
+   ============================================ */
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.donor-card {
+  animation: slideInUp 0.4s ease;
+}
+
+/* Ripple effect on button click */
+@keyframes ripple {
+  to {
+    opacity: 0;
+    transform: scale(4);
+  }
+}
+
+.request-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.request-button:active::after {
+  animation: ripple 0.6s ease-out;
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.request-button:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+.request-button:disabled {
+  outline: none;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  .donor-card {
+    border-width: 3px;
+  }
+
+  .blood-group-badge {
+    border: 2px solid rgba(0, 0, 0, 0.2);
+  }
+
+  .availability-badge {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .donor-card,
+  .request-button {
+    animation: none;
+    transition: none;
+  }
+
+  .donor-card:hover {
+    transform: none;
+  }
+
+  .request-button:not(:disabled):hover {
+    transform: none;
+  }
+}
